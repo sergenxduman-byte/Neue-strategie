@@ -1,4 +1,4 @@
-# Persönliches Regelwerk – ES/NQ, NY-AM-Momentum (Entwurf v1.0)
+# Persönliches Regelwerk – ES/NQ, NY-AM-Momentum (Entwurf v1.1)
 
 **Status:** Entwurf zur gemeinsamen Prüfung. Noch nicht getestet. Alle Zahlen in
 Abschnitt 11 sind Startwerte (Parameter), keine Ergebnisse. Es gibt hier bewusst
@@ -16,7 +16,7 @@ Ziel-FVG. Läuft der Preis nach 5 Minuten nicht mit +1R, steigst du aus.
 | Begriff | Definition (programmierbar) |
 |---|---|
 | **FVG** | 3-Kerzen-Lücke. Bullish: `low[0] > high[2]`, Zone = `[high[2], low[0]]`. Bearish gespiegelt. |
-| **Rand-Level** | Außenlinie des Tages: Asia H/L, London H/L, Pre-Market H/L, PDH/PDL. |
+| **Rand-Level** | Außenlinie des Tages: Asia H/L, London H/L, Pre-Market H/L (08:00–09:30 ET), PDH/PDL (ganzer Vortag bis 18:00 ET). |
 | **Zone** | Alles Innere: offene FVGs (ab 15m), OB, kleine Hochs/Tiefs. Wird nur als Ziel oder Hindernis genutzt. |
 | **Sweep** | Ein Docht handelt jenseits eines Rand-Levels (High: darüber, Low: darunter). |
 | **Reaktion (Sweep)** | Die Sweep-Kerze oder eine der nächsten `N` 1m-Kerzen schließt wieder innerhalb des Levels. |
@@ -26,7 +26,7 @@ Ziel-FVG. Läuft der Preis nach 5 Minuten nicht mit +1R, steigst du aus.
 | **Bias** | Richtung des letzten 1H-BOS. Bullish = nur Longs, bearish = nur Shorts. |
 | **Offenes FVG** | Weder „erledigt“ noch „verletzt“. |
 | **Erledigt (HTF-FVG)** | Der Preis hat reagiert und ist zu einem anderen FVG oder einer Liquidity gelaufen. |
-| **Verletzt** | 1m-/15m-Körperschluss jenseits der Fernkante der Zone. *(Annahme, bitte bestätigen.)* |
+| **Verletzt** | 1m-/15m-Körperschluss jenseits der Fernkante der Zone. *(bestätigt)* |
 | **Reaktion bestätigt (Entry-FVG)** | Nach Berührung des 1m-FVG schließt eine 1m-Kerze in Handelsrichtung über (Long) bzw. unter (Short) der Zonenmitte, ohne Körperschluss jenseits der Fernkante. |
 | **Hindernis** | Großes offenes Gegen-FVG (≥15m) zwischen Entry und Ziel. „Groß“ = Höhe ≥ `h × ATR(14, 15m)`, per Augenmaß kalibrierbar. |
 | **R** | Abstand Entry → Stop. |
@@ -122,27 +122,32 @@ Fehlt eine Zutat, gibt es keinen Entry. Es werden keine Zutaten „nachgereicht�
 
 | Parameter | Start | Hinweis |
 |---|---|---|
-| Asia / London / Pre-Market (ET) | 20:00–00:00 / 02:00–05:00 / 18:00–09:30 | zu bestätigen |
-| PDH/PDL | Vortag RTH 09:30–16:00 | zu bestätigen |
+| Asia / London (ET) | 20:00–00:00 / 02:00–05:00 | übliche Session-Zeiten, in den Einstellungen änderbar |
+| Pre-Market (ET) | 08:00–09:30 | bestätigt |
+| PDH/PDL | ganzer Vortag, Tagesende 18:00 ET | bestätigt, Auslegung bitte gegenprüfen |
 | Pivot 1H-Swing | 2 links / 2 rechts | |
 | Reaktion `N` | 3 Kerzen | |
 | Displacement `k` | 1.5 × ATR(14,1m) | |
 | Sweep-Alter `S` | 120 min | |
 | Wartezeit `W` | 5 Kerzen | |
 | Hindernis `h` | 0.5 × ATR(14,15m) | per Augenmaß kalibrieren |
-| `MaxStop` | ES 8 Pkt, NQ 30 Pkt | Platzhalter |
+| `MaxStop` | ES 8 Pkt, NQ 30 Pkt | bestätigt als Startwert |
 | Momentum | +1R in 5 min | Varianten 0 / 0.5R / 1R |
 | „zu weit“ `f` | 50 % der Strecke zum Ziel | |
 | Zwangs-Exit | 11:30 ET | |
 
 ## 12. Offene Punkte (brauchen deine Entscheidung)
 
-1. **Modus A oder B:** A = nur Trades in 1H-BOS-Richtung. B = zusätzlich Umkehr gegen den BOS nach Rand-Sweep. Dein 9.10.-Trade war ein Umkehr-Short gegen einen bullishen 1H-Bias.
-2. Definition von **PDH/PDL** (RTH oder ganze Session) und **Pre-Market**.
-3. **Stop-Platzierung**: hinter dem Sweep oder enger. `MaxStop` je Markt.
-4. **„Verletzt“** = Körperschluss jenseits der Fernkante?
-5. **Zonen-Reaktions-Modul** (HTF-FVG → HTF-FVG) als spätere Erweiterung, Standard aus.
-6. Positionsgröße und Skalierung sind bewusst **nicht** Teil von v1.
+**Entschieden:**
+- **Nur mit dem Trend** (nur Trades in 1H-BOS-Richtung). Umkehr gegen den BOS bleibt ein späterer Test.
+- PDH/PDL = ganzer Vortag bis 18:00 ET. Pre-Market = 08:00–09:30 ET. Asia und London gelten als eigene Sessions davor.
+- Stop hinter dem Sweep, höchstens 8 Punkte (ES) / 30 Punkte (NQ).
+- „Verletzt“ = Körperschluss jenseits der Fernkante.
+
+**Weiterhin offen (keine Eile):**
+1. Zonen-Reaktions-Modul (HTF-FVG → HTF-FVG) als spätere Erweiterung, Standard aus.
+2. Umkehr-Modus gegen den 1H-Trend als späterer Test.
+3. Positionsgröße und Skalierung sind bewusst **nicht** Teil von v1.
 
 ## 13. Prüfplan (Strategy-Version)
 
