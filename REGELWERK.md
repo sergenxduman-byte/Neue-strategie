@@ -1,4 +1,4 @@
-# Persönliches Regelwerk – ES/NQ, NY-AM-Momentum (Entwurf v1.1)
+# Persönliches Regelwerk – ES/NQ, NY-AM-Momentum (Entwurf v1.2)
 
 **Status:** Entwurf zur gemeinsamen Prüfung. Noch nicht getestet. Alle Zahlen in
 Abschnitt 11 sind Startwerte (Parameter), keine Ergebnisse. Es gibt hier bewusst
@@ -27,6 +27,7 @@ Ziel-FVG. Läuft der Preis nach 5 Minuten nicht mit +1R, steigst du aus.
 | **Offenes FVG** | Weder „erledigt“ noch „verletzt“. |
 | **Erledigt (HTF-FVG)** | Der Preis hat reagiert und ist zu einem anderen FVG oder einer Liquidity gelaufen. |
 | **Verletzt** | 1m-/15m-Körperschluss jenseits der Fernkante der Zone. *(bestätigt)* |
+| **IFVG (inverses FVG)** | Ein FVG, das verletzt wurde, wechselt die Rolle. Ein bearishes FVG, das mit Körperschluss nach oben durchbrochen wird, wird zum bullishen IFVG (Unterstützung). Umgekehrt für Shorts. |
 | **Reaktion bestätigt (Entry-FVG)** | Nach Berührung des 1m-FVG schließt eine 1m-Kerze in Handelsrichtung über (Long) bzw. unter (Short) der Zonenmitte, ohne Körperschluss jenseits der Fernkante. |
 | **Hindernis** | Großes offenes Gegen-FVG (≥15m) zwischen Entry und Ziel. „Groß“ = Höhe ≥ `h × ATR(14, 15m)`, per Augenmaß kalibrierbar. |
 | **R** | Abstand Entry → Stop. |
@@ -49,14 +50,22 @@ Ziel-FVG. Läuft der Preis nach 5 Minuten nicht mit +1R, steigst du aus.
 4. **Midnight-Open-Filter (hart):** Long nur unter dem Midnight Open, Short nur darüber.
    Gesperrte Signale werden trotzdem angezeigt („blockiert: MO“).
 
-## 4. Setup (ein einziges)
+## 4. Setup (ein Setup, zwei Entry-Modelle)
 
 **Long (Bias bullish):**
 1. Ein Rand-**Low** (Asia/London/Pre-Market-Low, PDL) wird gesweept. Der Sweep ist höchstens `S` Minuten alt.
 2. Reaktion (siehe Begriffe).
-3. Displacement nach oben.
-4. MSS nach oben.
-5. Das Displacement hinterlässt ein bullishes 1m-FVG nach dem Sweep.
+
+Danach gibt es **zwei Entry-Modelle**. Pro Idee zählt nur das, was zuerst vollständig ist:
+
+- **Modell A – FVG-Retest:**
+  3. Displacement nach oben.
+  4. MSS nach oben.
+  5. Das Displacement hinterlässt ein bullishes 1m-FVG nach dem Sweep. Das ist die Entry-Zone.
+- **Modell B – IFVG:**
+  3. Ein bearishes 1m-FVG, das während der Sweep-Bewegung entstand, wird von einer Displacement-Kerze nach oben **invertiert** (Körperschluss über seiner Oberkante).
+  4. Die invertierte Zone ist jetzt das IFVG (Unterstützung). Das ist die Entry-Zone.
+  5. Ein zusätzliches MSS wird **nicht** verlangt, die Inversion ist die Bestätigung. *(Annahme, per Schalter änderbar.)*
 
 **Short:** spiegelverkehrt (Bias bearish, Rand-**High**).
 
@@ -66,7 +75,7 @@ Fehlt eine Zutat, gibt es keinen Entry. Es werden keine Zutaten „nachgereicht�
 
 - **Fenster:** 10:00–11:00 ET. Vor 10:00 gibt es keinen Entry.
 - **10:00-Daten-Tag (manueller Schalter):** Entry frühestens 10:10.
-- **Trigger:** Der Preis läuft zurück ins 1m-FVG. Zeigt sich die Reaktion (bestätigt), steigst du am Schlusskurs dieser Kerze ein. Keine Perfektion nötig.
+- **Trigger:** Der Preis läuft zurück in die Entry-Zone (Modell A: 1m-FVG, Modell B: IFVG). Zeigt sich die Reaktion (bestätigt), steigst du am Schlusskurs dieser Kerze ein. Keine Perfektion nötig.
 - **Wartezeit:** höchstens `W` Kerzen nach der Berührung. Danach ist die Idee verworfen.
 - **Verletzt:** Körperschluss jenseits der Fernkante → Idee verworfen.
 - **Zu weit gelaufen:** Hat der Preis schon `>= f %` der Strecke bis zum Ziel zurückgelegt → kein Entry.
@@ -151,7 +160,7 @@ Fehlt eine Zutat, gibt es keinen Entry. Es werden keine Zutaten „nachgereicht�
 
 ## 13. Prüfplan (Strategy-Version)
 
-- Varianten: Midnight-Open-Filter an/aus, Pfad-Check an/aus, Momentum 0/0.5R/1R, Fenster 10–11 vs. 09:30–11, Modus A/B, Long vs. Short getrennt.
+- Varianten: Entry-Modell A / B / beide, Midnight-Open-Filter an/aus, Pfad-Check an/aus, Momentum 0/0.5R/1R, Fenster 10–11 vs. 09:30–11, Modus A/B, Long vs. Short getrennt.
 - **Grenzen:** Die Historie auf 1m ist begrenzt (je nach TradingView-Plan). Der Strategy Tester löst die
   Reihenfolge von Stop und Ziel innerhalb einer Kerze nur grob auf. Gebühren und Slippage werden als
   Parameter angesetzt, bleiben aber Annahmen. Backtest-Ergebnisse sind keine Prognose.
