@@ -7,13 +7,12 @@ funktioniert. **Pine Script kommt ganz am Ende.** Die Regeln stehen in `REGELWER
 
 ## 1. Das System auf einer Seite
 
-```
-VORHER (ab 08:00)        RICHTUNG            SETUP                 ENTRY                 DANACH
-Levels zeichnen    →   1H-BOS = Bias   →   Rand-Level wird   →   Modell A: FVG-Retest  →  Stop hinter Sweep
-News prüfen            Ziel-FVG finden      gesweept                Modell B: IFVG          Ziel = Hindernis/Ziel
-Midnight-Open-Filter   Hindernis prüfen     + Reaktion              (Fenster 10:00–11:00)   5-Min-Test (+1R)
-                                                                                           Ende des Tages
-```
+| 1. Vorher (ab 08:00) | 2. Richtung | 3. Setup | 4. Entry | 5. Danach |
+|---|---|---|---|---|
+| Levels zeichnen | 1H-BOS = Bias | Rand-Level wird gesweept | Modell A: FVG-Retest | Stop hinter dem Sweep |
+| News prüfen | Ziel-FVG finden | Sofortige Reaktion | Modell B: IFVG | Ziel = Hindernis oder Ziel-FVG |
+| Midnight-Open-Filter | Hindernis prüfen | | Fenster 10:00–11:00 | 5-Minuten-Test (+1R) |
+| | | | | Ende des Tages |
 
 **Prinzip:** Die Richtung ist vorher klar. Danach wartest du auf einen Ablauf, der immer gleich aussieht.
 Fehlt ein Schritt, gibt es keinen Trade.
